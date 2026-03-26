@@ -1,0 +1,317 @@
++   -- \
++      ~
+Unexpected token '\' in expression or statement.
+At line:7 char:5
++   --user GCE6NGHB6GFEJJ4VX6JYXOCZRBLKZRYIZ5WT6PMBOFQL2GEKFJ25IWM7 \
++     ~
+Missing expression after unary operator '--'.
+At line:7 char:5
++   --user GCE6NGHB6GFEJJ4VX6JYXOCZRBLKZRYIZ5WT6PMBOFQL2GEKFJ25IWM7 \
++     ~~~~
+Unexpected token 'user' in expression or statement.
+Not all parse errors were reported.  Correct the reported errors and try again.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterOperator
+
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> stellar contract invoke --id CAHGDA534C5HOYULQ37G6ZW4U74TIL7GXW27RU6ZNSK23IMLZK27ORUG --source-account user --network testnet -- claim_battle_reward --user GCE6NGHB6GFEJJ4VX6JYXOCZRBLKZRYIZ5WT6PMBOFQL2GEKFJ25IWM7 --result "win"
+error: unrecognized subcommand 'claim_battle_reward'
+
+Usage: C:\Program Files (x86)\Stellar CLI\stellar.exe contract invoke --id CAHGDA534C5HOYULQ37G6ZW4U74TIL7GXW27RU6ZNSK23IMLZK27ORUG --source-account user --network testnet -- [COMMAND]
+
+For more information, try '--help'.
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> stellar keys address user
+GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> stellar contract invoke --id CAHGDA534C5HOYULQ37G6ZW4U74TIL7GXW27RU6ZNSK23IMLZK27ORUG --source-account user --network testnet -- create_battle --id 1 --creator1 GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL --creator2 GCE6NGHB6GFEJJ4VX6JYXOCZRBLKZRYIZ5WT6PMBOFQL2GEKFJ25IWM7
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: a3b2366ce1e11ab653cb3209a27cadcc5d96e7773a9761bc88fbed66fb9b41dc
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a3b2366ce1e11ab653cb3209a27cadcc5d96e7773a97✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a3b2366ce1e11ab653cb3209a27cadcc5d96e7773a9761bc88fbed66fb9b41dc
+
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> stellar contract invoke --id CAHGDA534C5HOYULQ37G6ZW4U74TIL7GXW27RU6ZNSK23IMLZK27ORUG --source-account user --network testnet -- get_winner --id 1
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"GCE6NGHB6GFEJJ4VX6JYXOCZRBLKZRYIZ5WT6PMBOFQL2GEKFJ25IWM7"  
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> cd contracts
+cd : Cannot find path 'C:\Use
+rs\Hp\Desktop\CreatorPay\cont 
+racts\battle\contracts'       
+because it does not exist.    
+At line:1 char:1
++ cd contracts
++ ~~~~~~~~~~~~
+    + CategoryInfo
+   : ObjectNotFound: (C:\Us   
+  ers\Hp\Des...attle\contr    
+ acts:String) [Set-Locati     
+on], ItemNotFoundExcepti      
+on
+    + FullyQualifiedErrorId  
+   : PathNotFound,Microsoft   
+  .PowerShell.Commands.Set    
+ LocationCommand
+
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> cd contracts
+cd : Cannot find path 'C:\Use
+rs\Hp\Desktop\CreatorPay\cont 
+racts\battle\contracts'       
+because it does not exist.    
+At line:1 char:1
++ cd contracts
++ ~~~~~~~~~~~~
+    + CategoryInfo
+   : ObjectNotFound: (C:\Us   
+  ers\Hp\Des...attle\contr    
+ acts:String) [Set-Locati     
+on], ItemNotFoundExcepti      
+on
+    + FullyQualifiedErrorId   
+   : PathNotFound,Microsoft   
+  .PowerShell.Commands.Set    
+ LocationCommand
+
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\battle> cd ..
+PS C:\Users\Hp\Desktop\CreatorPay\contracts> mkdir battle
+>> cd wallet
+>> cargo init --lib
+mkdir : An item with the 
+specified name C:\Users\Hp\De 
+sktop\CreatorPay\contracts\ba 
+ttle already exists.
+At line:1 char:1
++ mkdir battle
++ ~~~~~~~~~~~~
+    + CategoryInfo
+   : ResourceExists: (C:\Us   
+  ers\Hp\Des...ontracts\ba    
+ ttle:String) [New-Item],     
+ IOException
+    + FullyQualifiedErrorId   
+   : DirectoryExist,Microso   
+  ft.PowerShell.Commands.N    
+ ewItemCommand
+
+cd : Cannot find path 'C:\Use
+rs\Hp\Desktop\CreatorPay\cont 
+At line:2 char:1
++ cd wallet
++ ~~~~~~~~~
+    + CategoryInfo
+   : ObjectNotFound: (C:\Us
+  ers\Hp\Des...ontracts\wa
+ llet:String) [Set-Locati
+on], ItemNotFoundExcepti
+on
+    + FullyQualifiedErrorId
+   : PathNotFound,Microsoft
+  .PowerShell.Commands.Set
+ LocationCommand
+
+    Creating library package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+PS C:\Users\Hp\New-Item -ItemType Directory -Path wallet -Force | Out-Null; Set-Location wallet; cargo init --lib
+    Creating library package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> cargo build --target wasm32-unknown-unknown --release
+    Updating crates.io index
+     Locking 181 packages to latest compatible versions
+      Adding arbitrary v1.3.2 (available: v1.4.2)
+      Adding crypto-common v0.1.6 (available: v0.1.7)
+      Adding derive_arbitrary v1.3.2 (available: v1.4.2)
+      Adding soroban-builtin-sdk-macros v25.0.1 (available: v25.2.1)
+      Adding soroban-env-common v25.0.1 (available: v25.2.1)
+      Adding soroban-env-guest v25.0.1 (available: v25.2.1)
+      Adding soroban-env-host v25.0.1 (available: v25.2.1)
+      Adding soroban-env-macros v25.0.1 (available: v25.2.1)
+      Adding stellar-xdr v25.0.0 (available: v25.0.1)
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.21
+   Compiling serde v1.0.228                            
+   Compiling serde_json v1.0.149                            
+   Compiling memchr v2.8.0                            
+   Compiling syn v2.0.117
+   Compiling itoa v1.0.18
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling typenum v1.19.0
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.9
+   Compiling autocfg v1.5.0                            
+   Compiling schemars v0.8.22                            
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.6                            
+   Compiling dyn-clone v1.0.20
+   Compiling digest v0.10.7
+   Compiling darling_core v0.23.0
+   Compiling data-encoding v2.10.0
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling sha2 v0.10.9
+   Compiling escape-bytes v0.1.1
+   Compiling ethnum v1.5.2
+   Compiling num-traits v0.2.19
+   Compiling semver v1.0.27                            
+   Compiling serde_derive v1.0.228
+   Compiling cfg_eval v0.1.2
+   Compiling either v1.15.0
+   Compiling itertools v0.10.5
+   Compiling darling_macro v0.23.0                            
+   Compiling darling v0.23.0
+   Compiling hashbrown v0.16.1
+   Compiling serde_with_macros v3.18.0
+   Compiling equivalent v1.0.2
+   Compiling thiserror v1.0.69                            
+   Compiling indexmap v2.13.0                            
+   Compiling num-derive v0.4.2
+   Compiling thiserror-impl v1.0.69
+   Compiling crate-git-revision v0.0.6
+   Compiling stellar-strkey v0.0.13
+   Compiling stellar-xdr v25.0.0                            
+   Compiling serde_with v3.18.0                            
+   Compiling hex v0.4.3                            
+   Compiling soroban-env-common v25.0.1
+   Compiling prettyplease v0.2.37
+   Compiling fnv v1.0.7                            
+   Compiling darling_core v0.20.11
+   Compiling wasmparser v0.116.1                            
+   Compiling byteorder v1.5.0                            
+   Compiling heapless v0.8.0
+   Compiling base64 v0.22.1
+   Compiling darling_macro v0.20.11                            
+   Compiling hash32 v0.3.1
+   Compiling stellar-strkey v0.0.16
+   Compiling num-integer v0.1.46
+   Compiling rustc_version v0.4.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling static_assertions v1.1.0                            
+   Compiling soroban-sdk v25.3.0
+   Compiling num-bigint v0.4.6
+   Compiling darling v0.20.11
+   Compiling macro-string v0.1.4                            
+   Compiling heck v0.5.0                            
+   Compiling visibility v0.1.1
+   Compiling bytes-lit v0.0.5                            
+   Compiling soroban-spec v25.3.0                            
+   Compiling soroban-spec-rust v25.3.0
+   Compiling soroban-env-macros v25.0.1
+known --release
+   Compiling wallet v0.1.0 (C:\Users\Hp\Desktop\CreatorPay\contracts\wallet)
+    Finished `release` profile [optimized] target(s) in 2.76s
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract deploy --wasm target/wasm32-unknown-unknown/release/wallet.wasm --source-account user --network testnet
+ℹ️  Uploading contract WASM…
+❌ error: reading file target/wasm32-unknown-unknown/release/wallet.wasm: The system cannot find the path specified. (os error 3)
+PS C:\Users\Hp\Desktopstellar contract deploy --wasm ..\target\wasm32-unknown-unknown\release\wallet.wasm --source-account user --network testnet
+ℹ️  Uploading contract WASM…
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: bf72e754ab78e558f3c76d21f5371c6ef6af981eeb1e004cb4f9d752f32760df
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/bf72e754ab78e558f3c76d21f5371c6ef6af981eeb1e004cb4f9d752f32760df
+ℹ️  Deploying contract using wasm hash a01c2d32f3266591f6e30a6db3832dc5be645fb589eb273297846f52b39df16c
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 8aa8b6bb56237e5e7cf3d9fd56f201def9536ad0e6da2dded3cae6627bfba844
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/8aa8b6bb56237e5e7cf3d9fd56f201def9536ad0e6da2dded3cae6627bfba844
+🔗 https://lab.stellar.org/r/testnet/contract/CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH        
+✅ Deployed!
+CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- deposit --user YOUR_ADDRESS --amount 100
+❌ error: Account alias "YOUR_ADDRESS" not Found
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- deposit --user YOUR_ADDRESS --amount 100
+❌ error: Account alias "YOUR_ADDRESS" not Found
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar keys address user
+GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- deposit --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL --amount 100
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: e00cea86e71c6e321948d31a7ccfef99c10d87e70703ab6948062a4d0eb5506f
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/e00cea86e71c6e321948d31a7ccfef99c10d87e70703ab6948062a4d0eb5506f
+
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- get_balance --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"100"
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- withdraw --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL --amount 50
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: f1bd0d295315bb50daaa69f4ed2aa945066391e7e5e0fa87d4d1112ff0f7b688
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/f1bd0d295315bb50daaa69f4ed2aa945066391e7e5e0fa87d4d1112ff0f7b688
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- get_balance --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"50"
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> cd..
+PS C:\Users\Hp\Desktop\CreatorPay\contracts> mkdir escrow
+>> cd escrow
+>> cargo init --lib
+
+
+    Directory: C:\Users\Hp\De 
+    sktop\CreatorPay\contract 
+    s
+
+
+Mode            LastWriteTime 
+----            ------------- 
+d-----    3/22/2026  11:19 AM 
+    Creating library package
+      Adding `escrow` as member of workspace at `C:\Users\Hp\Desktop\CreatorPay\contracts`
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html       
+warning: `escrow` (lib) generated 1 warning (run `cargo fix --lib -p escrow` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.88s
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar contract deploy --wasm target/wasm32-unknown-unknown/release/escrow.wasm --source-account user --network testnet
+ℹ️  Uploading contract WASM…
+❌ error: reading file target/wasm32-unknown-unknown/release/escrow.wasm: The system cannot find the path specified. (os error 3)
+PS C:\Users\Hp\Desktopstellar contract deploy --wasm ..\target\wasm32-unknown-unknown\release\escrow.wasm --source-account user --network testnet
+ℹ️  Uploading contract WASM…
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: a0d303195498d658cd4b444b86f8f7fba429d0a9de77759327e4cbf4e10f4c6e
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a0d303195498d658cd4b444b86f8f7fba429d0a9de77759327e4cbf4e10f4c6e
+ℹ️  Deploying contract using wasm hash 5ac7d9852c54457b7eb0be37575d5cb35c7086d294bcbb790268bc1b6c451334
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 5cdb478d2d45ff5359eeaec5babf55e07de0ab5df5e3bece9cd658911b0fc594
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/5cdb478d2d45ff5359eeaec5babf55e07de0ab5df5e3bece9cd658911b0fc594
+🔗 https://lab.stellar.org/r/testnet/contract/CCAYSSWOUXGGGYEDZRNXF775DCSL55MG6VYNNTLQ5GJJEIRHG44LR3LY        
+✅ Deployed!
+CCAYSSWOUXGGGYEDZRNXF775DCSL55MG6VYNNTLQ5GJJEIRHG44LR3LY
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar contract invoke --id CCAYSSWOUXGGGYEDZRNXF775DCSL55MG6VYNNTLQ5GJJEIRHG44LR3LY --source-account user --network testnet -- create_escrow --id 1 --p1 YOUR_ADDRESS --p2 OTHER_ADDRESS --amount 100
+❌ error: Account alias "YOUR_ADDRESS" not Found
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar keys ls
+user
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar keys generate player2 --network testnet --fund
+✅ Key saved with alias player2 in "C:\\Users\\Hp\\.config\\stellar\\identity\\player2.toml"
+✅ Account player2 funded on "Test SDF Network ; September 2015"
+orer/testnet/tx/5892c7c4e79f39063ac4070b20019452225eef0d766dfb9a6a4320f19f119edb
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar contract invoke --id CCAYSSWOUXGGGYEDZRNXF775DCSL55MG6VYNNTLQ5GJJEIRHG44LR3LY --source-account user --network testnet -- get_escrow --id 1
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+{"amount":"100","is_active":true,"player1":"GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL","player2":"GCFRU2N5CORLLEM56C4RZYRZ42N7LV453WUK2NY34DZJCT4O5V54CAQP"}
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> ^C
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar keys address user; stellar keys address player2
+GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+GCFRU2N5CORLLEM56C4RZYRZ42N7LV453WUK2NY34DZJCT4O5V54CAQP
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar keys address user
+GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> stellar keys address player2
+GCFRU2N5CORLLEM56C4RZYRZ42N7LV453WUK2NY34DZJCT4O5V54CAQP
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\escrow> Set-Location "c:\Users\Hp\Desktop\CreatorPay\contracts\wallet"; stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- get_balance --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL; stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTC"50"
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"0"
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> Write-Output "USER_BALANCE:"; stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- get_balance --user GASWZRXSKCX4DG6CU4B5OP5NUN4A7W4JJ2HZ26MRCICCGZN4OPQ5TYCL; Write-Output "PLAYER2_BALANCE:"; stellar contract invoke --id CARPRM7EXMC7FZZMTTM4CZTCN4EXGJVEQB2OENVK6PJNVVAM2DP2WQFH --source-account user --network testnet -- get_balance --user GCFRU2N5CORLLEM56C4RZYRZ42N7LV453WUK2NY34DZJCT4O5V54CAQP
+
+USER_BALANCE:
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"50"
+PLAYER2_BALANCE:
+ℹ️  Simulation identified as read-only. Send by rerunning with `--send=yes`.
+"0"
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> ^C
+PS C:\Users\Hp\Desktop\CreatorPay\contracts\wallet> Set-Location "c:\=yes`.
+"0"
